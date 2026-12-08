@@ -58,6 +58,23 @@
             border-radius: 4px;
             width: 7vw;
         }
+
+    #fs-btn {
+      position: absolute;
+      bottom: 3vmin; /* Clears the bottom border and corner curve */
+      right: 3vmin;  /* Clears the right border and corner curve */
+      padding: 15px 30px;
+      font-size: 18px;
+      cursor: pointer;
+      background-color: #222;
+      color: #fff;
+      border: 2px solid #555;
+      border-radius: 8px;
+    }
+
+    #fs-btn:hover {
+      background-color: #444;
+    }
     </style>
 </head>
 <body>
@@ -75,24 +92,28 @@
         <!-- Number Input Field -->
         <input type="number" id="Speed" name="Speed" class="number-input-wide" min="1" max="1000" value="1000">
 
-        <label for="RIntensity" class="input-label">Enter R Intensity:</label>
-        <!-- Number Input Field -->
-        <input type="number" id="RIntensity" name="RIntensity" class="number-input" min="1" max="100" value="75">
-
         <label for="GIntensity" class="input-label">Enter G Intensity:</label>
         <!-- Number Input Field -->
-        <input type="number" id="GIntensity" name="GIntensity" class="number-input" min="1" max="100" value="75">
+        <input type="number" id="GIntensity" name="GIntensity" class="number-input" min="1" max="100" value="50">
+
+        <label for="RIntensity" class="input-label">Enter R Intensity:</label>
+        <!-- Number Input Field -->
+        <input type="number" id="RIntensity" name="RIntensity" class="number-input" min="1" max="100" value="55">
 
         <label for="bYIntensity" class="input-label">Enter bright Y:</label>
         <!-- Number Input Field -->
-        <input type="number" id="bYIntensity" name="bYIntensity" class="number-input" min="1" max="100" value="75">
+        <input type="number" id="bYIntensity" name="bYIntensity" class="number-input" min="1" max="100" value="40">
 
-        <label for="dYIntensity" class="input-label">Enter dark Y:</label>
+        <label for="dYIntensity" class="input-label">Enter dim Y:</label>
         <!-- Number Input Field -->
-        <input type="number" id="dYIntensity" name="dYIntensity" class="number-input" min="1" max="100" value="50">
+        <input type="number" id="dYIntensity" name="dYIntensity" class="number-input" min="1" max="100" value="35">
     </header>
 
     <canvas id="mainCanvas"></canvas>
+
+    <div id="screen-frame">
+        <button id="fs-btn" onclick="toggleFullscreen()">Turn On Full Screen</button>
+    </div>
 
     <!--
     <canvas id="frame1"></canvas>
@@ -107,6 +128,30 @@
     -->
 
     <script>
+        const frame = document.getElementById('mainCanvas');
+        const fsBtn = document.getElementById('fs-btn');
+
+        function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+            // Request fullscreen directly on the bordered frame element
+            frame.requestFullscreen().catch((err) => {
+            console.error(`Error attempting to enable fullscreen: ${err.message}`);
+            });
+        } else {
+            if (document.exitFullscreen) {
+            document.exitFullscreen();
+            }
+        }
+        }
+
+        document.addEventListener('fullscreenchange', () => {
+        if (document.fullscreenElement) {
+            fsBtn.textContent = 'Turn Off Full Screen';
+        } else {
+            fsBtn.textContent = 'Turn On Full Screen';
+        }
+        });
+    
         const mainCanvas = document.getElementById('mainCanvas');
         const ctx = mainCanvas.getContext('2d');
 
@@ -129,14 +174,16 @@
                 let name = frameListTemp[i];
                 let framesCanvas = document.createElement("canvas");
                 framesCanvas.id = name;
-                console.log("inside TempcreateOffScreenCanvases name: " + name + " id:" + framesCanvas.id);
+                //console.log("inside TempcreateOffScreenCanvases name: " + name + " id:" + framesCanvas.id);
                 //let framesCtx = framesCanvas.getContext('2d');
                 // Define the native size of your original graphic
                 framesCanvas.width = screen.width;
                 framesCanvas.height = screen.height;
                 document.body.appendChild(framesCanvas);
                 let tempcanvasOffscreen = document.getElementById(name);
-                if (tempcanvasOffscreen) { console.log("    temp canvas id is good " + name); }
+                if (tempcanvasOffscreen) { 
+                    //console.log("    temp canvas id is good " + name); 
+                }
             }
         }
         
@@ -145,36 +192,38 @@
                 let newname = frameList[i];
                 let newframesCanvas = document.createElement("canvas");
                 newframesCanvas.id = newname;
-                console.log("inside createOffScreenCanvases name: " + newname + " id:" + newframesCanvas.id);
+                //console.log("inside createOffScreenCanvases name: " + newname + " id:" + newframesCanvas.id);
                 newframesCanvas.width = screen.width;
                 newframesCanvas.height = screen.height;
                 document.body.appendChild(newframesCanvas);
                 let newcreatedcanvasOffscreen = document.getElementById(newname);
-                if (newcreatedcanvasOffscreen) { console.log("    canvas id is good " + newname); }
+                if (newcreatedcanvasOffscreen) { 
+                    //console.log("    canvas id is good " + newname); 
+                }
             }
         }
 
 
-        console.log("\njust before call to createOffScreenCanvases");
+        //console.log("\njust before call to createOffScreenCanvases");
         createOffScreenCanvases();
-        console.log("just after call to createOffScreenCanvases");
+        //console.log("just after call to createOffScreenCanvases");
 
-        console.log("\n testing canavases")
+        //console.log("\n testing canavases")
         let newnameit = frameList[0];
-        console.log(" nameit frameList[0]: " + newnameit);
+        //console.log(" nameit frameList[0]: " + newnameit);
         let newtestit = document.getElementById(newnameit);
-        console.log(" testit id:" + newtestit.id);
+        //console.log(" testit id:" + newtestit.id);
         let framesCtx = newtestit.getContext('2d');
     
-        console.log("\njust before call to createTempOffScreenCanvases");
+        //console.log("\njust before call to createTempOffScreenCanvases");
         createTempOffScreenCanvases();
-        console.log("just after call to createTempOffScreenCanvases");
+        //console.log("just after call to createTempOffScreenCanvases");
 
-        console.log("\n testing Temp canavases")
+        //console.log("\n testing Temp canavases")
         let Tempnameit = frameListTemp[0];
-        console.log(" nameit framelistTemp[0]: " + Tempnameit);
+        //console.log(" nameit framelistTemp[0]: " + Tempnameit);
         let Temptestit = document.getElementById(Tempnameit);
-        console.log(" testit id:" + Temptestit.id);
+        //console.log(" testit id:" + Temptestit.id);
         let TempframesCtx = Temptestit.getContext('2d');
 
 
@@ -244,7 +293,7 @@
             //ctx.clearRect(0, 0, mainCanvas.width, mainCanvas.height);
             //ctx.imageSmoothingEnabled = false; // Forces a cache state refresh
             let xPosition = 0;
-            console.log(" inside renderonce" + " canvas id: " + canvasOffscreen.id + " xpos: " + xPosition + " width: " + canvasOffscreen.width + " scaledwidth: ", scaledWidth + " source width: " + canvasOffscreen.width);
+            //console.log(" inside renderonce" + " canvas id: " + canvasOffscreen.id + " xpos: " + xPosition + " width: " + canvasOffscreen.width + " scaledwidth: ", scaledWidth + " source width: " + canvasOffscreen.width);
             ctx.drawImage(
                     canvasOffscreen, 
                     0, 0, canvasOffscreen.width, canvasOffscreen.height, // Source dimensions
@@ -256,10 +305,10 @@
 
         // bars from here
         let desatPercent = "10%";
-        let redPercent = "75%";
-        let greenPercent = "75%";
-        let brightYellowPercent = "75%";
-        let darkYellowPercent = "50%";
+        let redPercent = "55%";
+        let greenPercent = "50%";
+        let brightYellowPercent = "40%";
+        let dimYellowPercent = "35%";
         let colorsF1 = [];
         let colorsF2 = [];
         let colorsF3 = [];
@@ -267,13 +316,13 @@
         let RedRGB = " ";
         let GreenRGB = " ";
         let BrightYellowRGB = " ";
-        let DarkYellowRGB = " ";
+        let dimYellowRGB = " ";
         
         function creatergbArrays() {
           RedRGB = "rgb( " + redPercent + " , " + desatPercent + " , " + desatPercent + " ) ";
           GreenRGB = "rgb( " + desatPercent + " , " + greenPercent + " , " + desatPercent + " ) ";
           BrightYellowRGB = "rgb( " + brightYellowPercent + " , " + brightYellowPercent + " , " + desatPercent + " ) ";
-          DarkYellowRGB = "rgb( " + darkYellowPercent + " , " + darkYellowPercent + " , " + desatPercent + " ) ";
+          dimYellowRGB = "rgb( " + dimYellowPercent + " , " + dimYellowPercent + " , " + desatPercent + " ) ";
 
           colorsF1 = [
             RedRGB,  // Red
@@ -283,11 +332,11 @@
           ];
 
           colorsF2 = [
-            DarkYellowRGB,  // Dark Yellow
+            dimYellowRGB,  // dim Yellow
             BrightYellowRGB,  // Light Yellow
-            DarkYellowRGB,  // Dark Yellow
+            dimYellowRGB,  // dim Yellow
             BrightYellowRGB,  // Light Yellow
-            DarkYellowRGB  // Dark Yellow
+            dimYellowRGB  // dim Yellow
           ];
 
           colorsF3 = [
@@ -299,15 +348,15 @@
 
           colorsF4 = [
             BrightYellowRGB,  // Light Yellow
-            DarkYellowRGB,  // Dark Yellow
+            dimYellowRGB,  // dim Yellow
             BrightYellowRGB,  // Light Yellow
-            DarkYellowRGB,  // Dark Yellow
+            dimYellowRGB,  // dim Yellow
             BrightYellowRGB  // Light Yellow
           ];
         }
         function drawBars(offscreencanvas,colors) {
             // Set canvas resolution to match the window size
-            console.log("inside drawBars: " + offscreencanvas);
+            //console.log("inside drawBars: " + offscreencanvas);
             const canvasOffscreen = document.getElementById(offscreencanvas);
             const ctxOffscreen = canvasOffscreen.getContext('2d');
             canvasOffscreen.width = screen.width;
@@ -316,7 +365,7 @@
             //colors = colorsF3;
             
             let totalBars = colors.length;
-            console.log("inside drawBars offscreen canvas:" + canvasOffscreen.id + " width:" + canvasOffscreen.width);
+            //console.log("inside drawBars offscreen canvas:" + canvasOffscreen.id + " width:" + canvasOffscreen.width);
             //console.log(" bars offscreenwidth: " + canvasOffscreen.width + " offscreen canvas: " + offscreencanvas + " totalbars: " + totalBars);
 
             if ( totalBars > 4 ) {
@@ -339,7 +388,7 @@
                 
                 // Calculate the X position for the current bar
                 const xPos = startX + (i * barWidth);
-                console.log( "     xPos: " + xPos + " barwidth: " + barWidth + " fill color:" + colors[i % totalBars])
+                //console.log( "     xPos: " + xPos + " barwidth: " + barWidth + " fill color:" + colors[i % totalBars])
                 // Draw the vertical bar spanning the full height of the canvas
                 ctxOffscreen.fillRect(xPos, 0, barWidth, canvasOffscreen.height);
             }
@@ -349,14 +398,14 @@
         function refreshBars() {
           creatergbArrays();
           drawBars("frame1",colorsF1);
-          console.log("inside refreshBars colorsF1:" + colorsF1);
+          //console.log("inside refreshBars colorsF1:" + colorsF1);
           drawBars("frame2",colorsF2);
-          console.log("inside refreshBars colorsF2:" + colorsF2);
+          //console.log("inside refreshBars colorsF2:" + colorsF2);
           drawBars("frame3",colorsF3);
-          console.log("inside refreshBars colorsF3:" + colorsF3);
+          //console.log("inside refreshBars colorsF3:" + colorsF3);
           drawBars("frame4",colorsF4);
-          console.log("inside refreshBars colorsF4:" + colorsF4);
-          console.log("inside refreshBars Red percent:" + RedRGB + " Green percent:" + GreenRGB + "bright yellow percent:" + BrightYellowRGB + " dark yellow percent:" + DarkYellowRGB );
+          //console.log("inside refreshBars colorsF4:" + colorsF4);
+          //console.log("inside refreshBars Red percent:" + RedRGB + " Green percent:" + GreenRGB + "bright yellow percent:" + BrightYellowRGB + " dim yellow percent:" + dimYellowRGB );
         }
         createOffScreenCanvases();
         refreshBars();
@@ -376,7 +425,7 @@
 
                 // Calculate how wide each scaled canvas needs to be to fill the screen
                 const scaledWidth = canvasIn.width / repeatcount;
-                console.log(" inside generateRepeatedBarsFrames repeat count: " + repeatcount + " width: " + canvasOut.width + " scaledwidth: ", scaledWidth + " source width: " + sourceCanvas.width);
+                //console.log(" inside generateRepeatedBarsFrames repeat count: " + repeatcount + " width: " + canvasOut.width + " scaledwidth: ", scaledWidth + " source width: " + sourceCanvas.width);
             
                 // Keep the height identical to your source design (unscaled)
                 // Or change this to mainCanvas.height if you want it to fill the screen vertically too
@@ -384,11 +433,11 @@
 
                 // Clear the screen
                 ctxOut.clearRect(0, 0, canvasOut.width, canvasOut.height);
-                console.log("     canvasIn:" + frameList[i] +" canvasOut:" + frameListTemp[i] + " repeat count: " + repeatcount);
+                //console.log("     canvasIn:" + frameList[i] +" canvasOut:" + frameListTemp[i] + " repeat count: " + repeatcount);
                 // Loop and draw the source canvas across the width
                 for (copy = 0; copy < repeatcount; copy++) {
                     const xPosition = copy * scaledWidth;
-                    console.log("     xposition: " + xPosition);
+                    //console.log("     xposition: " + xPosition);
                     ctxOut.drawImage(
                         canvasIn, 
                         0, 0, canvasIn.width, canvasIn.height, // Source dimensions
@@ -414,9 +463,9 @@
 
               let thisframeCtx = thisframe.getContext('2d');
               if ( currentIndex == 0) { 
-                console.log(" ");
+                //console.log(" ");
               }
-              console.log("inside runloop frame: " + frameList[currentIndex] + " thisframe: " + thisframe.id + " thiswidth: " + thisframe.width + "  ctxwidth:" + mainCanvas.width);
+              //console.log("inside runloop frame: " + frameList[currentIndex] + " thisframe: " + thisframe.id + " thiswidth: " + thisframe.width + "  ctxwidth:" + mainCanvas.width);
               //ctx.drawImage(thisframe,0,0, thisframe.width, thisframe.height,0,0,mainCanvas.width, mainCanvas.height);
               //ctx.fillStyle = "rgb(150,20,50)";
               //ctx.fillRect(0, 0, 100, 200);
@@ -491,10 +540,14 @@
                 runloop();
             }
         });
+        //let redPercent = "55%";
+        //let greenPercent = "50%";
+        //let brightYellowPercent = "40%";
+        //let dimYellowPercent = "35%";
 
         // Select the input field by its ID
         let inputField3 = document.getElementById('RIntensity');
-
+        inputField3.value = parseInt(redPercent, 10);
         // Listen for keypress events on the input field
         inputField3.addEventListener('keydown', function(event) {
             // Check if the pressed key is 'Enter'
@@ -514,7 +567,7 @@
                 redPercent = enteredValue + "%";
                 //greenPercent = enteredValue + "%";
                 //brightYellowPercent = "75%";
-                //darkYellowPercent = "50%";
+                //dimYellowPercent = "50%";
                 currentIndex = 0;
                 refreshBars();
                 generateRepeatedBarsFrames(REPEAT_COUNT);
@@ -546,7 +599,7 @@
                 //redPercent = enteredValue + "%";
                 greenPercent = enteredValue + "%";
                 //brightYellowPercent = "75%";
-                //darkYellowPercent = "50%";
+                //dimYellowPercent = "50%";
                 currentIndex = 0;
                 refreshBars();
                 generateRepeatedBarsFrames(REPEAT_COUNT);
@@ -578,7 +631,7 @@
                 //redPercent = enteredValue + "%";
                 //greenPercent = enteredValue + "%";
                 brightYellowPercent = enteredValue + "%";
-                //darkYellowPercent = "50%";
+                //dimYellowPercent = "50%";
                 currentIndex = 0;
                 refreshBars();
                 generateRepeatedBarsFrames(REPEAT_COUNT);
@@ -609,12 +662,12 @@
                 desatPercent = "10%";
                 //redPercent = enteredValue + "%";
                 //greenPercent = enteredValue + "%";
-                darkYellowPercent = enteredValue + "%";
-                //darkYellowPercent = "50%";
+                dimYellowPercent = enteredValue + "%";
+                //dimYellowPercent = "50%";
                 currentIndex = 0;
                 refreshBars();
                 generateRepeatedBarsFrames(REPEAT_COUNT);
-                alert("dark Yellow entered: " + darkYellowPercent + " repeat count: " + REPEAT_COUNT + " frame speed: "+ delay);
+                alert("dim Yellow entered: " + dimYellowPercent + " repeat count: " + REPEAT_COUNT + " frame speed: "+ delay);
                 timerId = setTimeout(runloop, delay);
                 runloop();
             }
