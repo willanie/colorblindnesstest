@@ -450,33 +450,39 @@
 
         let numberofframes = frameList.length;
         let currentIndex = 0;
-        let delay = 1000; // default 24fps=42 1 second=1000 ms
+        let delay = 1000; // default 24fps=42 30fps=33   1 second=1000 ms
         let timerId = null;
         let isRunning = true;
+        let lastFrameTime = 0;
 
-        function runloop() {
-              let thisframeName = frameList[currentIndex];
-              if ( REPEAT_COUNT > 1) {
-                thisframeName = frameListTemp[currentIndex];
-              }
-              let thisframe = document.getElementById(thisframeName);
+        function runloop(currentTime) {
+              // Request the next frame immediately
+              requestAnimationFrame(runloop);
+              // Calculate time elapsed since the last drawn frame
+              const elapsed = currentTime - lastFrameTime;
+              // Only update and draw if enough time has passed
+              if (elapsed >= delay) {
+                // Adjust lastFrameTime to prevent timing drift
+                lastFrameTime = currentTime - (elapsed % delay);
 
-              let thisframeCtx = thisframe.getContext('2d');
-              if ( currentIndex == 0) { 
-                //console.log(" ");
-              }
-              //console.log("inside runloop frame: " + frameList[currentIndex] + " thisframe: " + thisframe.id + " thiswidth: " + thisframe.width + "  ctxwidth:" + mainCanvas.width);
-              //ctx.drawImage(thisframe,0,0, thisframe.width, thisframe.height,0,0,mainCanvas.width, mainCanvas.height);
-              //ctx.fillStyle = "rgb(150,20,50)";
-              //ctx.fillRect(0, 0, 100, 200);
-              renderOnce(thisframeName);
-              //renderOnce("frame1");
-              // Move to the next index, resetting to 0 when reaching the end
-              currentIndex = (currentIndex + 1) % numberofframes;
+                let thisframeName = frameList[currentIndex];
+                if ( REPEAT_COUNT > 1) {
+                    thisframeName = frameListTemp[currentIndex];
+                }
+                let thisframe = document.getElementById(thisframeName);
 
+                let thisframeCtx = thisframe.getContext('2d');
+                if ( currentIndex == 0) { 
+                    //console.log(" ");
+                }
+
+                renderOnce(thisframeName);
+
+                currentIndex = (currentIndex + 1) % numberofframes;
+            }
               // Schedule the next execution with the current delay value
               //console.log("delay: " + delay);
-              timerId = setTimeout(runloop, delay);
+              //timerId = setTimeout(runloop, delay);
         }
 
         //drawSourcePattern();
@@ -508,8 +514,9 @@
                 refreshBars();
                 generateRepeatedBarsFrames(REPEAT_COUNT);
                 alert("Repeat count entered: " + enteredValue + " frame speed: " + delay);
-                timerId = setTimeout(runloop, delay);
-                runloop();
+                //timerId = setTimeout(runloop, delay);
+                //runloop();
+                requestAnimationFrame(runloop);
             }
         });        
 
@@ -536,8 +543,9 @@
                 refreshBars();
                 generateRepeatedBarsFrames(REPEAT_COUNT);
                 alert( " repeat count: " + REPEAT_COUNT + " frame speed: " + delay);
-                timerId = setTimeout(runloop, delay);
-                runloop();
+                //timerId = setTimeout(runloop, delay);
+                //runloop();
+                requestAnimationFrame(runloop);
             }
         });
         //let redPercent = "55%";
@@ -572,8 +580,9 @@
                 refreshBars();
                 generateRepeatedBarsFrames(REPEAT_COUNT);
                 alert("R entered: " + redPercent + " repeat count: " + REPEAT_COUNT + " frame speed: " + delay);
-                timerId = setTimeout(runloop, delay);
-                runloop();
+                //timerId = setTimeout(runloop, delay);
+                //runloop();
+                requestAnimationFrame(runloop);
             }
         });
 
@@ -604,8 +613,9 @@
                 refreshBars();
                 generateRepeatedBarsFrames(REPEAT_COUNT);
                 alert("G entered: " + greenPercent + " repeat count: " + REPEAT_COUNT + " frame speed: " + delay);
-                timerId = setTimeout(runloop, delay);
-                runloop();
+                //timerId = setTimeout(runloop, delay);
+                //runloop();
+                requestAnimationFrame(runloop);
             }
         });
 
@@ -636,8 +646,9 @@
                 refreshBars();
                 generateRepeatedBarsFrames(REPEAT_COUNT);
                 alert("bright Yellow entered: " + brightYellowPercent + " repeat count: " + REPEAT_COUNT + " frame speed: "+ delay);
-                timerId = setTimeout(runloop, delay);
-                runloop();
+                //timerId = setTimeout(runloop, delay);
+                //runloop();
+                requestAnimationFrame(runloop);
             }
         });
 
@@ -668,8 +679,9 @@
                 refreshBars();
                 generateRepeatedBarsFrames(REPEAT_COUNT);
                 alert("dim Yellow entered: " + dimYellowPercent + " repeat count: " + REPEAT_COUNT + " frame speed: "+ delay);
-                timerId = setTimeout(runloop, delay);
-                runloop();
+                //timerId = setTimeout(runloop, delay);
+                //runloop();
+                requestAnimationFrame(runloop);
             }
         });
 
@@ -679,7 +691,8 @@
         refreshBars();
         generateRepeatedBarsFrames(REPEAT_COUNT);
         //renderOnce("Tempframe1");
-        runloop();
+        //runloop();
+        requestAnimationFrame(runloop);
         // Handle window resizing
         //let thiscanvas = document.getElementById("frame1");
         //ctx.drawImage(
